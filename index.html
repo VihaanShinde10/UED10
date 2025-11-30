@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduComics - Transform Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 100%);
+            min-height: 100vh;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .dropdown-content {
+            display: none;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        .comic-panel {
+            background: #f5f5f5;
+            border: 2px solid #333;
+        }
+    </style>
+</head>
+<body class="text-white">
+    
+    <!-- Navigation -->
+    <nav class="bg-black bg-opacity-50 backdrop-blur-md border-b border-purple-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold cursor-pointer" onclick="navigateTo('home')">EduComics</h1>
+                <div class="flex gap-8 items-center">
+                    <a href="#" onclick="navigateTo('home')" class="hover:text-purple-400 transition">Home</a>
+                    <a href="#" onclick="navigateTo('library')" class="hover:text-purple-400 transition">Library</a>
+                    <a href="#" onclick="navigateTo('mycomics')" class="hover:text-purple-400 transition">My Comics</a>
+                    <button class="p-2 hover:bg-purple-900 rounded-full transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                        </svg>
+                    </button>
+                    <img src="images/profile.png" alt="Profile" class="w-10 h-10 rounded-full cursor-pointer object-cover" onclick="navigateTo('profile')">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page - Create Comic -->
+    <div id="home" class="page active">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="max-w-2xl">
+                <h2 class="text-5xl font-bold mb-4">Create Your EduComic</h2>
+                <p class="text-gray-300 mb-12">Transform your study materials into engaging manga-style comics.</p>
+                
+                <!-- Upload PDF -->
+                <div class="mb-8">
+                    <label class="block text-lg mb-3">Upload PDF</label>
+                    <div class="bg-purple-900 bg-opacity-30 border-2 border-dashed border-purple-600 rounded-lg p-12 text-center hover:border-purple-400 transition cursor-pointer">
+                        <p class="text-gray-300">Drag and drop or browse files</p>
+                        <input type="file" class="hidden" accept=".pdf">
+                    </div>
+                </div>
+
+                <!-- Understanding Level -->
+                <div class="mb-8">
+                    <label class="block text-lg mb-3">Select Understanding Level</label>
+                    <div class="relative">
+                        <select class="w-full bg-purple-900 bg-opacity-40 border border-purple-700 rounded-lg px-6 py-4 appearance-none cursor-pointer hover:bg-opacity-50 transition">
+                            <option>Beginner</option>
+                            <option>Intermediate</option>
+                            <option>Advanced</option>
+                            <option>Expert</option>
+                        </select>
+                        <div class="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comic Style -->
+                <div class="mb-12">
+                    <label class="block text-lg mb-3">Choose Comic Style</label>
+                    <div class="relative">
+                        <select class="w-full bg-purple-900 bg-opacity-40 border border-purple-700 rounded-lg px-6 py-4 appearance-none cursor-pointer hover:bg-opacity-50 transition">
+                            <option>Manga</option>
+                            <option>American Comic</option>
+                            <option>Webtoon</option>
+                            <option>Cartoon</option>
+                        </select>
+                        <div class="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <div class="flex justify-end">
+                    <button onclick="navigateTo('library')" class="bg-gradient-to-r from-pink-500 to-purple-600 px-8 py-3 rounded-lg font-semibold hover:shadow-lg hover:shadow-pink-500/50 transition transform hover:scale-105">
+                        Generate Comic
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Library Page - Comic Viewer -->
+    <div id="library" class="page">
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <div class="text-sm text-gray-400 mb-6">
+                <span class="hover:text-white cursor-pointer">Library</span> / <span class="text-white">Math 101</span>
+            </div>
+            
+            <h2 class="text-4xl font-bold mb-8">Chapter 1: Introduction to Algebra</h2>
+            
+            <!-- Comic Panel -->
+            <div class="bg-white rounded-lg p-4 mb-8">
+                <img src="images/manga-panel.jpg" alt="Comic Panel" class="w-full rounded-lg">
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex justify-between mb-8">
+                <button class="bg-purple-900 bg-opacity-40 px-6 py-3 rounded-lg hover:bg-opacity-60 transition">
+                    Previous
+                </button>
+                <button onclick="navigateTo('quiz')" class="bg-gradient-to-r from-pink-500 to-purple-600 px-6 py-3 rounded-lg font-semibold hover:shadow-lg hover:shadow-pink-500/50 transition">
+                    Next
+                </button>
+            </div>
+
+            <p class="text-gray-300 text-center">
+                Click on the speech bubbles to reveal more information about the concepts discussed in this chapter. 
+                Explore the panels for interactive quizzes and challenges!
+            </p>
+        </div>
+    </div>
+
+    <!-- Quiz Page -->
+    <div id="quiz" class="page">
+        <div class="max-w-4xl mx-auto px-6 py-8">
+            <h2 class="text-4xl font-bold mb-4">Linear Algebra Quiz</h2>
+            <p class="text-gray-300 mb-8">Test your knowledge on linear algebra concepts from the latest chapter. Answer the questions below to earn rewards and unlock new comic styles.</p>
+            
+            <!-- Question 1 -->
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold mb-4">Question 1: What is a scalar?</h3>
+                <div class="space-y-3">
+                    <label class="flex items-center bg-purple-900 bg-opacity-30 p-4 rounded-lg cursor-pointer hover:bg-opacity-50 transition">
+                        <input type="radio" name="q1" class="w-5 h-5 text-pink-500 mr-4">
+                        <span>A matrix with one row</span>
+                    </label>
+                    <label class="flex items-center bg-purple-900 bg-opacity-30 p-4 rounded-lg cursor-pointer hover:bg-opacity-50 transition">
+                        <input type="radio" name="q1" class="w-5 h-5 text-pink-500 mr-4">
+                        <span>A vector with one column</span>
+                    </label>
+                    <label class="flex items-center bg-purple-900 bg-opacity-30 p-4 rounded-lg cursor-pointer hover:bg-opacity-50 transition">
+                        <input type="radio" name="q1" class="w-5 h-5 text-pink-500 mr-4">
+                        <span>A single number</span>
+                    </label>
+                    <label class="flex items-center bg-purple-900 bg-opacity-30 p-4 rounded-lg cursor-pointer hover:bg-opacity-50 transition">
+                        <input type="radio" name="q1" class="w-5 h-5 text-pink-500 mr-4">
+                        <span>A set of vectors</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold mb-4">Question 2: How do you find the determinant of a matrix?</h3>
+                <div class="space-y-3">
+                    <label class="flex items-center bg-purple-900 bg-opacity-30 p-4 rounded-lg cursor-pointer hover:bg-opacity-50 transition">
+                        <input type="radio" name="q2" class="w-5 h-5 text-pink-500 mr-4">
+                        <span>By adding all the elements</span>
+                    </label>
+                    <label class="flex items-center bg-purple-900 bg-opacity-30 p-4 rounded-lg cursor-pointer hover:bg-opacity-50 transition">
+                        <input type="radio" name="q2" class="w-5 h-5 text-pink-500 mr-4">
+                        <span>By multiplying the diagonal elements and subtracting the product of the off-diagonal elements</span>
+                    </label>
+                    <label class="flex items-center bg-purple-900 bg-opacity-30 p-4 rounded-lg cursor-pointer hover:bg-opacity-50 transition">
+                        <input type="radio" name="q2" class="w-5 h-5 text-pink-500 mr-4">
+                        <span>By finding the inverse of the matrix</span>
+                    </label>
+                    <label class="flex items-center bg-purple-900 bg-opacity-30 p-4 rounded-lg cursor-pointer hover:bg-opacity-50 transition">
+                        <input type="radio" name="q2" class="w-5 h-5 text-pink-500 mr-4">
+                        <span>By transposing the matrix</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex justify-end mb-12">
+                <button class="bg-gradient-to-r from-pink-500 to-purple-600 px-8 py-3 rounded-lg font-semibold hover:shadow-lg hover:shadow-pink-500/50 transition transform hover:scale-105">
+                    Submit Answers
+                </button>
+            </div>
+
+            <!-- Achievements Section -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold mb-6">Your Achievements</h3>
+                <div class="grid grid-cols-3 gap-6">
+                    <div class="bg-gradient-to-br from-teal-900 to-teal-700 rounded-lg p-6 text-center">
+                        <div class="w-24 h-24 mx-auto mb-4 flex items-center justify-center">
+                            <img src="images/achievementBadge.png" alt="Achievement Badge" class="w-full h-full object-contain">
+                        </div>
+                        <h4 class="font-semibold mb-2">Linear Algebra Novice</h4>
+                        <p class="text-sm text-gray-300">Completed the first linear algebra chapter</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-800 to-teal-700 rounded-lg p-6 text-center">
+                        <div class="w-24 h-24 mx-auto mb-4 flex items-center justify-center">
+                            <img src="images/achievementBadge.png" alt="Achievement Badge" class="w-full h-full object-contain">
+                        </div>
+                        <h4 class="font-semibold mb-2">Matrix Master</h4>
+                        <p class="text-sm text-gray-300">Solved a matrix problem correctly</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-yellow-100 to-orange-100 rounded-lg p-6 text-center">
+                        <div class="w-24 h-24 mx-auto mb-4 flex items-center justify-center">
+                            <img src="images/achievementBadge.png" alt="Achievement Badge" class="w-full h-full object-contain">
+                        </div>
+                        <h4 class="font-semibold mb-2 text-gray-800">Vector Voyager</h4>
+                        <p class="text-sm text-gray-600">Explored vector spaces</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unlock Styles -->
+            <div>
+                <h3 class="text-2xl font-bold mb-4">Unlock New Comic Styles</h3>
+                <div class="bg-purple-900 bg-opacity-30 rounded-lg p-6 mb-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="font-semibold">Progress to Next Style</h4>
+                        <span class="text-pink-400">60%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-3">
+                        <div class="bg-gradient-to-r from-pink-500 to-purple-600 h-3 rounded-full" style="width: 60%"></div>
+                    </div>
+                </div>
+                <p class="text-gray-300">Earn more points by completing quizzes and exploring new stories to unlock the 'Retro' comic style.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Comics / Profile Page -->
+    <div id="mycomics" class="page">
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <!-- User Profile Header -->
+            <div class="flex items-center gap-6 mb-12">
+                <img src="images/profile.png" alt="Profile" class="w-32 h-32 rounded-full object-cover">
+                <div>
+                    <h2 class="text-4xl font-bold">Vihaan Shinde</h2>
+                    <p class="text-gray-300">Level 3</p>
+                    <p class="text-pink-400 font-semibold">1500 Coins</p>
+                </div>
+            </div>
+
+            <!-- Coins Gained Section -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold mb-6">Coins Gained</h3>
+                <div class="bg-gradient-to-r from-blue-400 to-purple-300 rounded-lg p-8 flex items-center justify-center text-gray-800">
+                    <div class="text-center">
+                        <div class="text-6xl mb-2">💰</div>
+                        <p class="text-xl font-semibold">Recent Activity</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Your Comics -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold mb-6">Your Comics</h3>
+                <div class="grid grid-cols-3 gap-6">
+                    <div class="bg-white rounded-lg overflow-hidden cursor-pointer hover:shadow-xl transition transform hover:scale-105">
+                        <div class="aspect-[3/4]">
+                            <img src="images/comic1.png" alt="The Lost Artifact" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-4 bg-gray-100">
+                            <h4 class="text-gray-800 font-semibold">The Lost Artifact</h4>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg overflow-hidden cursor-pointer hover:shadow-xl transition transform hover:scale-105">
+                        <div class="aspect-[3/4]">
+                            <img src="images/comic2.png" alt="Journey to the Stars" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-4 bg-gray-100">
+                            <h4 class="text-gray-800 font-semibold">Journey to the Stars</h4>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg overflow-hidden cursor-pointer hover:shadow-xl transition transform hover:scale-105">
+                        <div class="aspect-[3/4]">
+                            <img src="images/comic3.png" alt="Mystery of the Ancient Ruins" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-4 bg-gray-100">
+                            <h4 class="text-gray-800 font-semibold">Mystery of the Ancient Ruins</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unlock New Styles -->
+            <div>
+                <h3 class="text-2xl font-bold mb-6">Unlock New Styles</h3>
+                <div class="grid grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="bg-white rounded-lg aspect-[3/4] mb-3 overflow-hidden">
+                            <img src="images/shonen.png" alt="Shonen Style" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-semibold mb-1">Shonen Style</h4>
+                        <p class="text-sm text-gray-400">Cost: 500 Coins</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-white rounded-lg aspect-[3/4] mb-3 overflow-hidden">
+                            <img src="images/shoujo.png" alt="Shojo Style" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-semibold mb-1">Shojo Style</h4>
+                        <p class="text-sm text-gray-400">Cost: 700 Coins</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-white rounded-lg aspect-[3/4] mb-3 overflow-hidden">
+                            <img src="images/seinen.png" alt="Seinen Style" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-semibold mb-1">Seinen Style</h4>
+                        <p class="text-sm text-gray-400">Cost: 1000 Coins</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page (same as mycomics for simplicity) -->
+    <div id="profile" class="page">
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <!-- User Profile Header -->
+            <div class="flex items-center gap-6 mb-12">
+                <img src="images/profile.png" alt="Profile" class="w-32 h-32 rounded-full object-cover">
+                <div>
+                    <h2 class="text-4xl font-bold">Vihaan Shinde</h2>
+                    <p class="text-gray-300">Level 3</p>
+                    <p class="text-pink-400 font-semibold">1500 Coins</p>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-3 gap-6 mb-12">
+                <div class="bg-purple-900 bg-opacity-30 rounded-lg p-6 text-center">
+                    <div class="text-4xl font-bold text-pink-400 mb-2">12</div>
+                    <p class="text-gray-300">Comics Created</p>
+                </div>
+                <div class="bg-purple-900 bg-opacity-30 rounded-lg p-6 text-center">
+                    <div class="text-4xl font-bold text-pink-400 mb-2">24</div>
+                    <p class="text-gray-300">Quizzes Completed</p>
+                </div>
+                <div class="bg-purple-900 bg-opacity-30 rounded-lg p-6 text-center">
+                    <div class="text-4xl font-bold text-pink-400 mb-2">8</div>
+                    <p class="text-gray-300">Achievements Unlocked</p>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div>
+                <h3 class="text-2xl font-bold mb-6">Recent Activity</h3>
+                <div class="space-y-4">
+                    <div class="bg-purple-900 bg-opacity-30 rounded-lg p-4 flex justify-between items-center">
+                        <div>
+                            <p class="font-semibold">Completed "Introduction to Algebra" chapter</p>
+                            <p class="text-sm text-gray-400">2 hours ago</p>
+                        </div>
+                        <div class="text-pink-400 font-semibold">+50 coins</div>
+                    </div>
+                    <div class="bg-purple-900 bg-opacity-30 rounded-lg p-4 flex justify-between items-center">
+                        <div>
+                            <p class="font-semibold">Unlocked "Matrix Master" achievement</p>
+                            <p class="text-sm text-gray-400">5 hours ago</p>
+                        </div>
+                        <div class="text-pink-400 font-semibold">+100 coins</div>
+                    </div>
+                    <div class="bg-purple-900 bg-opacity-30 rounded-lg p-4 flex justify-between items-center">
+                        <div>
+                            <p class="font-semibold">Created new comic "The Lost Artifact"</p>
+                            <p class="text-sm text-gray-400">1 day ago</p>
+                        </div>
+                        <div class="text-pink-400 font-semibold">+75 coins</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple routing system
+        function navigateTo(page) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => {
+                p.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(page).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Handle file upload area click
+        document.querySelector('.border-dashed').addEventListener('click', function() {
+            this.querySelector('input[type="file"]').click();
+        });
+
+        // Handle file selection
+        document.querySelector('input[type="file"]').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                const fileName = e.target.files[0].name;
+                this.parentElement.querySelector('p').textContent = `Selected: ${fileName}`;
+            }
+        });
+    </script>
+
+</body>
+</html>
